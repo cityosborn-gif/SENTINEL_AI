@@ -1,0 +1,45 @@
+
+{% extends "base.html" %}
+{% block title %}Reports | SENTINEL AI{% endblock %}
+{% block heading %}Security Reports{% endblock %}
+
+{% block content %}
+<div class="page-intro">
+    <h1>Security Reporting Center</h1>
+    <p>Use this guide to document findings from systems you are authorized to assess.</p>
+</div>
+
+<div class="panel">
+    <h3>Recommended Report Structure</h3>
+
+    <div class="report-step">
+        <b>01 · Scope and Authorization</b>
+        <p>Record the system owner, approved assets, testing period and permission reference.</p>
+    </div>
+
+    <div class="report-step">
+        <b>02 · Finding Summary</b>
+        <p>Describe the observation, affected component and supporting evidence without exposing secrets.</p>
+    </div>
+
+    <div class="report-step">
+        <b>03 · Risk and Impact</b>
+        <p>Explain the realistic impact and severity without making unsupported claims.</p>
+    </div>
+
+    <div class="report-step">
+        <b>04 · Recommended Remediation</b>
+        <p>Provide clear, prioritized steps to reduce the identified risk.</p>
+    </div>
+
+    <div class="report-step">
+        <b>05 · Retest Results</b>
+        <p>Record the retest date and whether the identified issue was resolved.</p>
+    </div>
+</div>
+
+<div class="notice">
+    <b>Reporting principle</b>
+    <p>Keep evidence accurate, protect confidential information and clearly distinguish confirmed findings from recommendations.</p>
+</div>
+{% endblock %}

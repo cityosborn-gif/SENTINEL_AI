@@ -1,0 +1,83 @@
+
+{% extends "base.html" %}
+
+{% block title %}Header Analyzer | SENTINEL AI{% endblock %}
+{% block heading %}HTTP Security Header Analyzer{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <h1>Security Header Review</h1>
+    <p>
+        Paste HTTP response headers from an application you own
+        or are authorized to review.
+    </p>
+</div>
+
+<form method="post" class="panel">
+    {% csrf_token %}
+
+    <label for="headers">HTTP Response Headers</label>
+
+    <textarea
+        id="headers"
+        name="headers"
+        rows="10"
+        placeholder="Content-Security-Policy: default-src 'self'
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: strict-origin-when-cross-origin"
+    >{{ raw_headers }}</textarea>
+
+    <button type="submit" class="primary">
+        ANALYZE HEADERS →
+    </button>
+</form>
+
+{% if result %}
+
+<div class="result-head">
+    <h3>Analysis Results</h3>
+
+    <div class="score">
+        {{ result.score }}%
+        <small>coverage</small>
+    </div>
+</div>
+
+<div class="panel">
+    <p class="muted">
+        {{ result.count }} unique header names supplied.
+        {{ result.findings|length }} security checks performed.
+    </p>
+
+    {% for item in result.findings %}
+
+    <div class="finding">
+
+        <div>
+            <b>{{ item.header }}</b>
+
+            <small>{{ item.advice }}</small>
+
+            {% if item.value %}
+                <code>{{ item.value }}</code>
+            {% endif %}
+        </div>
+
+        <span class="tag {% if not item.present %}warn{% endif %}">
+            {% if item.present %}
+                PRESENT
+            {% else %}
+                MISSING
+            {% endif %}
+        </span>
+
+    </div>
+
+    {% endfor %}
+</div>
+
+{% endif %}
+
+{% endblock %}

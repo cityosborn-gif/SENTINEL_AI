@@ -1,0 +1,169 @@
+
+{% extends "base.html" %}
+
+{% block title %}Overview | SENTINEL AI{% endblock %}
+{% block heading %}Security Overview{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <div>
+        <div class="eyebrow">DEFENSIVE SECURITY PLATFORM</div>
+        <h1>Welcome to <span>SENTINEL AI</span></h1>
+        <p>Your central workspace for security analysis, monitoring and learning.</p>
+    </div>
+    <div class="shield">⬡</div>
+</div>
+
+<div class="stats">
+    <div class="stat">
+        <label>AVAILABLE TOOLS</label>
+        <strong>{{ stats.tools_available|stringformat:"02d" }}</strong>
+        <small>Security modules</small>
+    </div>
+
+    <div class="stat">
+        <label>ACTIVE SCANS</label>
+        <strong>{{ stats.active_scans|stringformat:"02d" }}</strong>
+        <small>No scans running</small>
+    </div>
+
+    <div class="stat">
+        <label>SECURITY MODE</label>
+        <strong class="green">{{ stats.security_mode }}</strong>
+        <small>Authorized analysis only</small>
+    </div>
+</div>
+
+<div class="section-title">
+    <div>
+        <h3>Security Operations Center</h3>
+        <p>Select a module to begin your analysis.</p>
+    </div>
+    <span class="tag">SYSTEM ONLINE</span>
+</div>
+
+<div class="tool-grid">
+
+    <a class="tool-card" href="{% url 'password_check' %}">
+        <b>◈</b>
+        <h3>Password Strength</h3>
+        <p>Evaluate password length and character variety locally.</p>
+        <span>OPEN MODULE →</span>
+    </a>
+
+    <a class="tool-card" href="{% url 'hash_tool' %}">
+        <b>⌗</b>
+        <h3>File Hash Tool</h3>
+        <p>Calculate SHA-256 and SHA-512 file fingerprints.</p>
+        <span>OPEN MODULE →</span>
+    </a>
+
+    <a class="tool-card" href="{% url 'header_analyzer' %}">
+        <b>▤</b>
+        <h3>Header Analyzer</h3>
+        <p>Review HTTP security headers and identify missing protections.</p>
+        <span>OPEN MODULE →</span>
+    </a>
+
+    <a class="tool-card" href="{% url 'log_analyzer' %}">
+        <b>⌁</b>
+        <h3>Log Analyzer</h3>
+        <p>Identify common security indicators in application logs.</p>
+        <span>OPEN MODULE →</span>
+    </a>
+
+    <a class="tool-card" href="{% url 'ai_assistant' %}">
+        <b>✧</b>
+        <h3>AI Assistant</h3>
+        <p>Explore AI-assisted defensive security explanations.</p>
+        <span>OPEN MODULE →</span>
+    </a>
+
+    <a class="tool-card" href="{% url 'reports' %}">
+        <b>▧</b>
+        <h3>Security Reports</h3>
+        <p>Organize findings, risk assessments and remediation advice.</p>
+        <span>OPEN MODULE →</span>
+    </a>
+
+</div>
+
+<div class="notice">
+    <b>⚑ Authorized security testing</b>
+    <p>
+        Use SENTINEL AI only with systems and data you own or have
+        explicit permission to assess. Protect confidential information
+        and follow responsible security practices.
+    </p>
+</div>
+
+
+<div class="section-title">
+    <div>
+        <h3>System Activity</h3>
+        <p>Current workspace status.</p>
+    </div>
+    <span class="tag">LOCAL STATUS</span>
+</div>
+
+<div class="panel">
+    <div class="finding">
+        <div>
+            <b>Dashboard</b>
+            <small>Main security workspace</small>
+        </div>
+        <span class="tag">ONLINE</span>
+    </div>
+
+    <div class="finding">
+        <div>
+            <b>File Hash Engine</b>
+            <small>SHA-256 and SHA-512 calculations</small>
+        </div>
+        <span class="tag">READY</span>
+    </div>
+
+    <div class="finding">
+        <div>
+            <b>Log Analysis Engine</b>
+            <small>Defensive log pattern analysis</small>
+        </div>
+        <span class="tag">READY</span>
+    </div>
+
+    <div class="finding">
+        <div>
+            <b>AI Integration</b>
+            <small>Provider connection not configured</small>
+        </div>
+        <span class="tag warn">PENDING</span>
+    </div>
+</div>
+
+<div class="section-title">
+    <div>
+        <h3>Recent Activity History</h3>
+        <p>Your latest completed security analyses.</p>
+    </div>
+    <span class="tag">LATEST 10</span>
+</div>
+
+<div class="panel">
+    {% for activity in recent_activities %}
+    <div class="finding">
+        <div>
+            <b>{{ activity.get_activity_type_display }}</b>
+            <small>{{ activity.summary }}</small>
+            <small>{{ activity.created_at|date:"M d, Y — H:i" }}</small>
+        </div>
+        <span class="tag">SAVED</span>
+    </div>
+    {% empty %}
+    <p class="muted">
+        No activity recorded yet. Complete a Header Analysis
+        or Log Analysis to see your first activity here.
+    </p>
+    {% endfor %}
+</div>
+{% endblock %}

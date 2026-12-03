@@ -1,0 +1,52 @@
+
+{% extends "base.html" %}
+{% block title %}Log Analyzer | SENTINEL AI{% endblock %}
+{% block heading %}Defensive Log Analyzer{% endblock %}
+
+{% block content %}
+<div class="page-intro">
+    <h1>Security Log Analysis</h1>
+    <p>Upload a small application log to identify common security-related warning and error indicators.</p>
+</div>
+
+<form method="post" enctype="multipart/form-data" class="panel">
+    {% csrf_token %}
+    <label for="logfile">Choose a log file (.txt or .log)</label>
+    <input type="file" id="logfile" name="logfile"
+           accept=".txt,.log" required>
+    <p class="muted">Maximum file size: 1 MB. Files are processed in memory and not stored.</p>
+    <button type="submit" class="primary">ANALYZE LOG →</button>
+</form>
+
+{% if result %}
+<div class="panel">
+    <h3>Analysis Summary</h3>
+    <p class="muted">Lines examined: {{ result.total_lines }}</p>
+
+    {% if result.counts %}
+        {% for category, count in result.counts.items %}
+        <div class="finding">
+            <b>{{ category }}</b>
+            <span class="tag warn">{{ count }} found</span>
+        </div>
+        {% endfor %}
+    {% else %}
+        <p>No matching indicators were found in this log.</p>
+    {% endif %}
+</div>
+
+<div class="panel">
+    <h3>Matching Log Entries</h3>
+    {% for item in result.matches %}
+    <div class="finding">
+        <div>
+            <b>Line {{ item.line }} — {{ item.category }}</b>
+            <small>{{ item.sample }}</small>
+        </div>
+    </div>
+    {% empty %}
+    <p class="muted">No matching entries to display.</p>
+    {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

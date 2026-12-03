@@ -1,0 +1,58 @@
+
+{% extends "base.html" %}
+
+{% block title %}Activity History | SENTINEL AI{% endblock %}
+{% block heading %}Security Activity History{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <h1>Activity History</h1>
+    <p>Review previously completed security analyses recorded by SENTINEL AI.</p>
+</div>
+
+<div class="stats">
+    <div class="stat">
+        <label>TOTAL ACTIVITIES</label>
+        <strong>{{ activities|length|stringformat:"02d" }}</strong>
+        <small>Recorded analyses</small>
+    </div>
+
+    <div class="stat">
+        <label>STORAGE</label>
+        <strong class="green">LOCAL</strong>
+        <small>SQLite database</small>
+    </div>
+</div>
+
+<div class="section-title">
+    <div>
+        <h3>Recorded Activities</h3>
+        <p>Newest activities appear first.</p>
+    </div>
+    <span class="tag">ACTIVITY LOG</span>
+</div>
+
+<div class="panel">
+
+    {% for activity in activities %}
+    <div class="finding">
+        <div>
+            <b>{{ activity.get_activity_type_display }}</b>
+            <small>{{ activity.summary }}</small>
+            <small>{{ activity.created_at|date:"M d, Y — H:i" }}</small>
+        </div>
+        <span class="tag">SAVED</span>
+    </div>
+
+    {% empty %}
+    <p class="muted">No security activities have been recorded yet.</p>
+    {% endfor %}
+
+</div>
+
+<a class="secondary" href="{% url 'dashboard' %}">
+    ← BACK TO DASHBOARD
+</a>
+
+{% endblock %}

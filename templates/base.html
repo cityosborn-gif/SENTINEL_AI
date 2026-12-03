@@ -1,0 +1,72 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SENTINEL AI{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    <script defer src="{% static 'js/app.js' %}"></script>
+</head>
+<body>
+<div class="shell">
+
+    <aside class="sidebar">
+        <a class="brand" href="{% url 'dashboard' %}">
+            <span class="brand-mark">S</span>
+            <span>SENTINEL <small>AI SECURITY</small></span>
+        </a>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <a href="{% url 'dashboard' %}">◫ <span>Overview</span></a>
+        <a href="{% url 'password_check' %}">◈ <span>Password Check</span></a>
+        <a href="{% url 'hash_tool' %}">⌗ <span>File Hash Tool</span></a>
+        <a href="{% url 'header_analyzer' %}">▤ <span>Header Analyzer</span></a>
+        <a href="{% url 'log_analyzer' %}">⌁ <span>Log Analyzer</span></a>
+        <a href="{% url 'ai_assistant' %}">✧ <span>AI Assistant</span></a>
+        <a href="{% url 'reports' %}">▧ <span>Reports</span></a>
+        <a href="{% url 'activity_history' %}">◷ <span>Activity History</span></a>
+
+        <div class="sidebar-bottom">
+            <span class="status-dot"></span>
+            LOCAL SECURITY WORKSPACE
+            <small>Defensive tools only</small>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <span class="eyebrow">SECURITY OPERATIONS</span>
+                <h2>{% block heading %}Overview{% endblock %}</h2>
+            </div>
+
+            <div class="top-right">
+                <span class="pill"><i></i> SYSTEM READY</span>
+                <span class="avatar">SA</span>
+            </div>
+        </header>
+
+        {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <section class="content">
+            {% block content %}{% endblock %}
+        </section>
+
+        <footer>
+            S E N T I N E L &nbsp; A I
+            <span>Built for authorized defensive security learning</span>
+        </footer>
+    </main>
+
+</div>
+</body>
+</html>

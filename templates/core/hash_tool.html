@@ -1,0 +1,31 @@
+
+{% extends "base.html" %}
+
+{% block title %}File Hash Tool | SENTINEL AI{% endblock %}
+{% block heading %}File Hash Tool{% endblock %}
+
+{% block content %}
+
+<div class="page-intro">
+    <h1>File Fingerprint Calculator</h1>
+    <p>
+        Calculate SHA-256 and SHA-512 cryptographic fingerprints
+        for files selected from your device.
+    </p>
+</div>
+
+<div class="panel narrow">
+
+    <label for="fileInput">Choose a file</label>
+
+    <input type="file" id="fileInput">
+
+    <div id="hashResults" class="hash-results">
+        <p class="muted">
+            Select a file to calculate its SHA-256 and SHA-512 hashes.
+        </p>
+    </div>
+
+</div>
+
+{% endblock %}
